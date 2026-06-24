@@ -29,8 +29,106 @@
 
   gtag('config', 'G-60361X9WHV');
 </script>
+<!-- KROK 1: Consent defaults — PRZED GTM -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+
+    gtag('consent', 'default', {
+      'ad_storage':        'denied',
+      'ad_user_data':      'denied',   // nowe w v2
+      'ad_personalization':'denied',   // nowe w v2
+      'analytics_storage': 'denied',
+      'wait_for_update':   500         // czeka 500ms na update od banera
+    });
+
+    gtag('set', 'ads_data_redaction', true); // redakcja danych gdy denied
+  </script>
+
+  <!-- KROK 2: GTM — PO defaults -->
+  <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TWÓJ-ID');
+  </script>
+
+  <!-- KROK 3: CSS banera -->
+  <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+  <!-- BANER -->
+<div id="cookie-banner" role="dialog" aria-label="Zgoda na cookies">
+  <p>
+    Używamy cookies do analizy ruchu i reklam. 
+    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+  </p>
+  <div class="consent-buttons">
+    <button class="btn-consent btn-settings" id="btn-settings">Ustawienia</button>
+    <button class="btn-consent btn-reject" id="btn-reject-all">Odrzuć</button>
+    <button class="btn-consent btn-accept" id="btn-accept-all">Akceptuj wszystkie</button>
+  </div>
+</div>
+
+<!-- MODAL USTAWIEŃ -->
+<div id="consent-modal" role="dialog" aria-modal="true" aria-label="Ustawienia prywatności">
+  <div class="modal-box">
+    <h2>Ustawienia prywatności</h2>
+    <p>Wybierz, na co wyrażasz zgodę. Możesz zmienić to w każdej chwili.</p>
+
+    <div class="consent-toggle-row">
+      <div class="toggle-label">
+        Niezbędne
+        <span>Wymagane do działania strony</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" checked disabled>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="consent-toggle-row">
+      <div class="toggle-label">
+        Analityczne (GA4)
+        <span>Google Analytics — statystyki ruchu</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-analytics">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="consent-toggle-row">
+      <div class="toggle-label">
+        Reklamowe (Google Ads)
+        <span>Remarketing, konwersje, personalizacja</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-ads">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-consent btn-reject" id="btn-modal-close">Anuluj</button>
+      <button class="btn-consent btn-accept" id="btn-modal-save">Zapisz ustawienia</button>
+    </div>
+  </div>
+</div>
+
+<!-- GTM noscript (zaraz po <body>) -->
+<noscript>
+  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWÓJ-ID"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<script src="consent.js"></script>
     <header class="header">
         <nav>
             <div class="nav__header">
@@ -373,7 +471,7 @@
             </p>
             <hr />
             <h4>Telefon Kontaktowy</h4>
-            <p>731 842 990</p>
+            <p><a href="tel:731842990">731 842 990</a></p>
             <hr />
             <h4>Adres e-mail</h4>
             <p>tomaszjakubbiel@gmail.com</p>
